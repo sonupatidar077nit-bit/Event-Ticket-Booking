@@ -1,11 +1,8 @@
 node_modules/
-dist/
+backend/node_modules/
 coverage/
-*.db
-*.db-journal
-*.sqlite
-*.sqlite-journal
+backend/coverage/
+dist/
+backend/dist/
 .env
-*.log
-*.bundle
-*.tsbuildinfo
+backend/.env
