@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+.env
+*.log
+*.bundle
