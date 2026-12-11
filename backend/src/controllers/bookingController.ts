@@ -1,15 +1,7 @@
 import { Response } from 'express';
-import { ValidationError } from '../errors/AppError';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
 import { BookingService } from '../services/bookingService';
-
-function parseIdParam(rawId: string, label: string): number {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new ValidationError(`Invalid ${label} ID`);
-  }
-  return id;
-}
+import { parseIdParam } from '../utils/validators';
 
 export class BookingController {
   constructor(private readonly bookingService: BookingService) {}

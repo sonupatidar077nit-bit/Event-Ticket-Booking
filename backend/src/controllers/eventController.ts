@@ -1,14 +1,6 @@
 import { Request, Response } from 'express';
-import { ValidationError } from '../errors/AppError';
 import { EventService } from '../services/eventService';
-
-function parseIdParam(rawId: string): number {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new ValidationError('Invalid event ID');
-  }
-  return id;
-}
+import { parseIdParam } from '../utils/validators';
 
 export class EventController {
   constructor(private readonly eventService: EventService) {}

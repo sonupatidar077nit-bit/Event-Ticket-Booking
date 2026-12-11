@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError, ValidationError } from '../errors/AppError';
+import { ConflictError, NotFoundError } from '../errors/AppError';
 import { IEventRepository } from '../repositories/interfaces';
 import {
   CreateEventInput,
@@ -6,40 +6,12 @@ import {
   EventSearchFilters,
   UpdateEventInput
 } from '../types/models';
-
-function parseRequiredString(value: unknown, field: string): string {
-  if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new ValidationError(`${field} is required`);
-  }
-  return value.trim();
-}
-
-function parseIsoDateTime(value: unknown, field: string): string {
-  if (typeof value !== 'string' || value.trim().length === 0) {
-    throw new ValidationError(`${field} is required`);
-  }
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    throw new ValidationError(`${field} must be a valid ISO date-time string`);
-  }
-  return parsed.toISOString();
-}
-
-function parseNonNegativeNumber(value: unknown, field: string): number {
-  const num = typeof value === 'number' ? value : Number(value);
-  if (typeof value === 'boolean' || Number.isNaN(num) || !Number.isFinite(num) || num < 0) {
-    throw new ValidationError(`${field} must be a non-negative number`);
-  }
-  return Math.round(num * 100) / 100;
-}
-
-function parseNonNegativeInteger(value: unknown, field: string): number {
-  const num = typeof value === 'number' ? value : Number(value);
-  if (typeof value === 'boolean' || !Number.isInteger(num) || num < 0) {
-    throw new ValidationError(`${field} must be a whole number of at least 0`);
-  }
-  return num;
-}
+import {
+  parseIsoDateTime,
+  parseNonNegativeInteger,
+  parseNonNegativeNumber,
+  parseRequiredString
+} from '../utils/validators';
 
 /**
  * Encapsulates business validation and operations for events.

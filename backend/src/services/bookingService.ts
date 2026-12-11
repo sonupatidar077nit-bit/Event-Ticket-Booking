@@ -2,13 +2,7 @@ import { AppDatabase } from '../db/database';
 import { ForbiddenError, NotFoundError, ValidationError } from '../errors/AppError';
 import { IBookingRepository, IEventRepository } from '../repositories/interfaces';
 import { BookingRecord, BookingWithEvent, EventRecord } from '../types/models';
-
-function parsePositiveInteger(value: unknown, fieldName: string): number {
-  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
-    throw new ValidationError(`${fieldName} must be a whole number of at least 1`);
-  }
-  return value;
-}
+import { parsePositiveInteger } from '../utils/validators';
 
 /**
  * Handles atomic ticket booking, seat additions, and booking cancellations.

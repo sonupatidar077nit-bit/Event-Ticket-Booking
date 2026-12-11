@@ -1,0 +1,19 @@
+import { createApp } from './app';
+import { env } from './config/env';
+import { createDatabase } from './db/database';
+import { seedDatabase } from './db/seed';
+
+async function start(): Promise<void> {
+  const db = createDatabase(env.dbPath);
+  await seedDatabase(db);
+
+  const app = createApp(db);
+  app.listen(env.port, () => {
+    console.log(`EventHub API server running on http://localhost:${env.port}`);
+  });
+}
+
+start().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
