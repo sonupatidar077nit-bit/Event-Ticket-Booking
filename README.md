@@ -32,6 +32,7 @@ an admin studio, and a modern glassmorphism UI.
 - 🔒 Admin-only endpoints protected by role-based access control
 
 **UI / UX**
+- 🎤 Interactive 3D stage microphone (drag to rotate, click to pulse) whose spotlight colour follows the category you pick
 - 🌌 Animated aurora background with glass-style surfaces
 - 🎟️ Poster-style ticket cards with a perforated tear line and category colours
 - ⚡ Smooth hover, pop-in and shimmer-loading animations (respects reduced-motion settings)
@@ -59,7 +60,7 @@ an admin studio, and a modern glassmorphism UI.
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, three.js, Lucide Icons |
 | Backend | Node.js, Express, TypeScript |
 | Database | SQLite (file-backed, built-in `node:sqlite`) |
 | Auth | JWT (`jsonwebtoken`) + `bcryptjs` password hashing |
@@ -159,17 +160,24 @@ Full results: [TEST_REPORT.md](./TEST_REPORT.md) — **27 / 27 tests passing**.
 
 ```
 Event-Ticket-Booking/
-├── backend/
-│   ├── src/          # controllers, services, repositories, validators
-│   └── tests/        # Vitest + Supertest integration tests
-├── frontend/
+├── backend/                  # Express + TypeScript API
+│   ├── src/                  # controllers, services, repositories, validators
+│   └── tests/                # Vitest + Supertest integration tests
+├── frontend/                 # React + Tailwind SPA
 │   ├── src/
-│   │   ├── components/   # Navbar, EventCard, modals, Aurora background
-│   │   ├── pages/        # Auth, Dashboard, My Bookings, Admin
-│   │   ├── context/      # Auth context
-│   │   └── api/          # API client
-│   └── tests/        # React Testing Library tests
-├── screenshots/
+│   │   ├── api/              # API client
+│   │   ├── context/          # Auth context
+│   │   ├── types/            # Shared TypeScript types
+│   │   ├── components/
+│   │   │   ├── layout/       # Navbar, animated Aurora background
+│   │   │   ├── hero/         # StageHero + interactive 3D microphone (three.js)
+│   │   │   ├── events/       # EventCard, SearchFilterBar, BookTicketsModal
+│   │   │   ├── admin/        # AdminEventModal, AddSeatsModal
+│   │   │   └── ui/           # Small reusable pieces (StatusBadge)
+│   │   └── pages/            # Auth, Dashboard, My Bookings, Admin
+│   └── tests/                # React Testing Library tests
+├── prompts/                  # Full AI chat history (unedited)
+├── screenshots/              # App screenshots used in this README
 ├── TEST_REPORT.md
 └── README.md
 ```
@@ -188,13 +196,13 @@ Event-Ticket-Booking/
 
 ## 🤖 My AI Usage
 
-**Tool used:** Antigravity (Google Gemini), inside the development workspace.
+**Tools used:** Antigravity (Google Gemini) for the original backend, tests and UI; Claude (Anthropic) for the later UI redesign, the 3D hero and repository clean-up.
 
 1. **Architecture & TDD planning** — structured the backend into SOLID layers (controllers, services, repositories, validators) and planned Red-Green-Refactor cycles.
 2. **Test generation** — Vitest + Supertest API suites and React Testing Library page tests.
 3. **Implementation & refactoring** — Express + `node:sqlite` transactions, and the React + Tailwind v4 SPA; shared parsing logic moved to `backend/src/utils/validators.ts`.
 4. **Real bugs caught by tests** — Express v5 param typing, a Node v26 + jsdom `localStorage` issue (fixed with a test polyfill), and a controlled number-input bug in the booking modals.
-5. **UI redesign** — the aurora / glass / ticket-card visual design was generated with AI assistance, then checked with a type-check, a production build and the full frontend test suite.
+5. **UI redesign (Claude)** — I asked Claude to restyle the app with an aurora / glass / ticket-card look, add a three.js interactive 3D microphone hero based on a reference video I recorded, and reorganise the frontend into feature folders. I reviewed the changes and verified them with the type-check, production build and the frontend test suite.
 
 **Reflection:** AI sped up boilerplate and helped keep strict test discipline. Every generated change was verified by running the tests, type-checks and the live app rather than trusting the output blindly.
 

@@ -1,7 +1,7 @@
 import { Calendar, MapPin, Ticket, Users, Flame } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import type { EventItem } from '../types';
-import { StatusBadge } from './StatusBadge';
+import type { EventItem } from '../../types';
+import { StatusBadge } from '../ui/StatusBadge';
 
 interface EventCardProps {
   event: EventItem;

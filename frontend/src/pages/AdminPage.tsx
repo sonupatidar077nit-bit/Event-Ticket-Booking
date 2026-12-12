@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Edit3, Plus, PlusCircle, Trash2 } from 'lucide-react';
 import { api } from '../api/client';
-import { AddSeatsModal } from '../components/AddSeatsModal';
-import { AdminEventModal } from '../components/AdminEventModal';
-import { StatusBadge } from '../components/StatusBadge';
+import { AddSeatsModal } from '../components/admin/AddSeatsModal';
+import { AdminEventModal } from '../components/admin/AdminEventModal';
+import { StatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import type { EventFormPayload, EventItem } from '../types';
 

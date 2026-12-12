@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PlusCircle, X } from 'lucide-react';
-import type { EventItem } from '../types';
+import type { EventItem } from '../../types';
 
 interface AddSeatsModalProps {
   event: EventItem;

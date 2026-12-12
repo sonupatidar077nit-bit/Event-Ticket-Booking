@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import type { EventFormPayload, EventItem } from '../types';
+import type { EventFormPayload, EventItem } from '../../types';
 
 interface AdminEventModalProps {
   initialEvent?: EventItem | null;

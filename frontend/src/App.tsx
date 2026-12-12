@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Aurora } from './components/Aurora';
-import { Navbar, type AppPage } from './components/Navbar';
+import { Aurora } from './components/layout/Aurora';
+import { Navbar, type AppPage } from './components/layout/Navbar';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AdminPage } from './pages/AdminPage';
 import { AuthPage } from './pages/AuthPage';
@@ -33,7 +33,7 @@ function AppShell() {
       />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {currentPage === 'dashboard' && <DashboardPage />}
+        {currentPage === 'dashboard' && <DashboardPage onNavigate={setActivePage} />}
         {currentPage === 'bookings' && <MyBookingsPage />}
         {currentPage === 'admin' && user.role === 'admin' && <AdminPage />}
       </main>

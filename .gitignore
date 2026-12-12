@@ -1,10 +1,20 @@
+# dependencies & builds
 node_modules/
-backend/node_modules/
-coverage/
-backend/coverage/
 dist/
-backend/dist/
+coverage/
+*.tsbuildinfo
+
+# environment & local data
 .env
-backend/.env
+.env.*
 backend/data/
-frontend.zip
+
+# packaging leftovers (never commit these)
+*.zip
+*.bundle
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

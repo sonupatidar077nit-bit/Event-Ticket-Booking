@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Calendar, MapPin, Ticket, XCircle } from 'lucide-react';
 import { api } from '../api/client';
-import { StatusBadge } from '../components/StatusBadge';
+import { StatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import type { BookingItem } from '../types';
 

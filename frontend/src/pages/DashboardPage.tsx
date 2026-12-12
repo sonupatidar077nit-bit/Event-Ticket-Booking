@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CalendarDays, CheckCircle2, Sparkles } from 'lucide-react';
+import { CalendarDays, CheckCircle2 } from 'lucide-react';
 import { api } from '../api/client';
-import { BookTicketsModal } from '../components/BookTicketsModal';
-import { EventCard } from '../components/EventCard';
-import { SearchFilterBar } from '../components/SearchFilterBar';
+import { BookTicketsModal } from '../components/events/BookTicketsModal';
+import { EventCard } from '../components/events/EventCard';
+import { StageHero } from '../components/hero/StageHero';
+import { SearchFilterBar } from '../components/events/SearchFilterBar';
 import { useAuth } from '../context/AuthContext';
 import type { EventItem, EventSearchParams } from '../types';
 
-export function DashboardPage() {
+interface DashboardPageProps {
+  onNavigate?: (page: 'bookings') => void;
+}
+
+export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const { token } = useAuth();
   const [events, setEvents] = useState<EventItem[]>([]);
   const [filters, setFilters] = useState<EventSearchParams>({});
@@ -66,38 +71,16 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="glass relative animate-fade-up overflow-hidden rounded-[2rem] p-7 sm:p-10">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 animate-spin-slow rounded-full border border-dashed border-fuchsia-400/30" />
-        <div className="pointer-events-none absolute -right-4 -top-8 h-44 w-44 animate-spin-slow rounded-full border border-violet-400/20" style={{ animationDirection: 'reverse' }} />
-        <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-fuchsia-200">
-              <Sparkles className="h-3.5 w-3.5" />
-              Upcoming Experiences
-            </div>
-            <h1 className="text-gradient mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-              Find & Book Your Next Live Event
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Browse concerts, conferences, sports finals, and stage theatre. Filter by venue,
-              category, date, or price and lock in your seats instantly.
-            </p>
-          </div>
+      <StageHero
+        eventCount={events.length}
+        openSeats={availableSeatsTotal}
+        onExplore={() => document.getElementById('schedule')?.scrollIntoView?.({ behavior: 'smooth' })}
+        onViewPasses={onNavigate ? () => onNavigate('bookings') : undefined}
+      />
 
-          <div className="flex gap-4">
-            <div className="glass min-w-[7.5rem] rounded-2xl px-6 py-4 text-center">
-              <span className="block font-display text-3xl font-extrabold text-white">{events.length}</span>
-              <span className="text-xs text-white/50">Upcoming Events</span>
-            </div>
-            <div className="glass min-w-[7.5rem] rounded-2xl px-6 py-4 text-center">
-              <span className="text-gradient block font-display text-3xl font-extrabold">
-                {availableSeatsTotal}
-              </span>
-              <span className="text-xs text-white/50">Open Seats</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <h2 id="schedule" className="scroll-mt-24 pt-4 text-2xl font-bold tracking-tight text-white">
+        Next on the Schedule
+      </h2>
 
       <SearchFilterBar
         filters={filters}

@@ -32,7 +32,7 @@ describe('AuthPage', () => {
     await user.click(screen.getByRole('button', { name: /sign in to eventhub/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/find & book your next live event/i)).toBeInTheDocument();
+      expect(screen.getByText(/tickets built with/i)).toBeInTheDocument();
     });
   });
 });

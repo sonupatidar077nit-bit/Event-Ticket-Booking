@@ -1,6 +1,6 @@
 import React from 'react';
 import { RotateCcw, Search } from 'lucide-react';
-import type { EventSearchParams } from '../types';
+import type { EventSearchParams } from '../../types';
 
 interface SearchFilterBarProps {
   filters: EventSearchParams;
