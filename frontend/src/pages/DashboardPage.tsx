@@ -66,32 +66,34 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-indigo-500/20 bg-gradient-to-r from-indigo-950/80 via-slate-900 to-slate-900 p-6 sm:p-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+      <section className="glass relative animate-fade-up overflow-hidden rounded-[2rem] p-7 sm:p-10">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 animate-spin-slow rounded-full border border-dashed border-fuchsia-400/30" />
+        <div className="pointer-events-none absolute -right-4 -top-8 h-44 w-44 animate-spin-slow rounded-full border border-violet-400/20" style={{ animationDirection: 'reverse' }} />
+        <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-fuchsia-200">
               <Sparkles className="h-3.5 w-3.5" />
               Upcoming Experiences
             </div>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="text-gradient mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
               Find & Book Your Next Live Event
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Browse concerts, conferences, sports finals, and stage theatre. Filter by venue,
               category, date, or price and lock in your seats instantly.
             </p>
           </div>
 
           <div className="flex gap-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 px-5 py-3 text-center">
-              <span className="block text-2xl font-bold text-white">{events.length}</span>
-              <span className="text-xs text-slate-400">Upcoming Events</span>
+            <div className="glass min-w-[7.5rem] rounded-2xl px-6 py-4 text-center">
+              <span className="block font-display text-3xl font-extrabold text-white">{events.length}</span>
+              <span className="text-xs text-white/50">Upcoming Events</span>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 px-5 py-3 text-center">
-              <span className="block text-2xl font-bold text-indigo-400">
+            <div className="glass min-w-[7.5rem] rounded-2xl px-6 py-4 text-center">
+              <span className="text-gradient block font-display text-3xl font-extrabold">
                 {availableSeatsTotal}
               </span>
-              <span className="text-xs text-slate-400">Open Seats</span>
+              <span className="text-xs text-white/50">Open Seats</span>
             </div>
           </div>
         </div>
@@ -133,16 +135,16 @@ export function DashboardPage() {
       )}
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50"
+              className="shimmer-card h-80 rounded-3xl border border-white/5"
             />
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 py-16 text-center">
+        <div className="flex flex-col items-center justify-center glass rounded-3xl border-dashed py-20 text-center">
           <CalendarDays className="h-10 w-10 text-slate-500" />
           <h2 className="mt-3 text-lg font-semibold text-white">No matching upcoming events</h2>
           <p className="mt-1 text-sm text-slate-400">
@@ -150,7 +152,7 @@ export function DashboardPage() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {events.map((evt) => (
             <EventCard key={evt.id} event={evt} onBook={setSelectedEvent} />
           ))}

@@ -36,30 +36,30 @@ export function AuthPage() {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30';
+    'field';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/60 via-slate-950 to-slate-950 px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-slate-800/90 bg-slate-900/80 p-8 shadow-2xl backdrop-blur-xl">
+    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+      <div className="glass w-full max-w-md animate-pop rounded-[2rem] p-8 sm:p-10">
         <div className="mb-7 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-orange-400 text-white shadow-lg shadow-fuchsia-500/40">
             <Ticket className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">EventHub</h1>
+            <h1 className="text-gradient text-3xl font-extrabold tracking-tight">EventHub</h1>
             <p className="text-xs text-slate-400">Discover & book unforgettable live events</p>
           </div>
         </div>
 
-        <div className="mb-6 grid grid-cols-2 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
+        <div className="mb-6 grid grid-cols-2 rounded-full border border-white/10 bg-black/30 p-1">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
             }}
-            className={`rounded-lg py-2 text-sm font-semibold transition ${
-              mode === 'login' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            className={`rounded-full py-2 text-sm font-semibold transition-all ${
+              mode === 'login' ? 'btn-glow' : 'text-slate-400 hover:text-white'
             }`}
           >
             Sign In
@@ -70,9 +70,9 @@ export function AuthPage() {
               setMode('register');
               setError(null);
             }}
-            className={`rounded-lg py-2 text-sm font-semibold transition ${
+            className={`rounded-full py-2 text-sm font-semibold transition-all ${
               mode === 'register'
-                ? 'bg-indigo-600 text-white shadow'
+                ? 'btn-glow'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -144,7 +144,7 @@ export function AuthPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 disabled:opacity-50"
+            className="btn-glow w-full rounded-xl py-3 text-sm font-semibold"
           >
             {submitting
               ? 'Please wait...'
@@ -154,8 +154,8 @@ export function AuthPage() {
           </button>
         </form>
 
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-indigo-300">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-3.5">
+          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-fuchsia-300">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Quick Demo Accounts</span>
           </div>
@@ -163,14 +163,14 @@ export function AuthPage() {
             <button
               type="button"
               onClick={() => quickFill('user@eventhub.com', 'User123!')}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-indigo-500/50 hover:text-white"
+              className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2 text-xs font-medium text-slate-300 transition hover:-translate-y-0.5 hover:border-fuchsia-400/50 hover:text-white"
             >
               Demo User
             </button>
             <button
               type="button"
               onClick={() => quickFill('admin@eventhub.com', 'Admin123!')}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-indigo-500/50 hover:text-white"
+              className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2 text-xs font-medium text-slate-300 transition hover:-translate-y-0.5 hover:border-fuchsia-400/50 hover:text-white"
             >
               Demo Admin
             </button>

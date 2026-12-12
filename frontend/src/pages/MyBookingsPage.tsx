@@ -89,7 +89,7 @@ export function MyBookingsPage() {
             return (
               <article
                 key={booking.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 sm:flex-row sm:items-center"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -107,11 +107,11 @@ export function MyBookingsPage() {
 
                   <div className="flex flex-wrap gap-4 text-sm text-slate-300">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-indigo-400" />
+                      <MapPin className="h-4 w-4 text-fuchsia-400" />
                       {booking.venue}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-indigo-400" />
+                      <Calendar className="h-4 w-4 text-fuchsia-400" />
                       {new Date(booking.eventDateTime).toLocaleString()}
                     </span>
                   </div>

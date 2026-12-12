@@ -34,11 +34,11 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-sm rounded-2xl border border-slate-700/80 bg-slate-900 p-6 shadow-2xl">
+      <div className="w-full max-w-sm glass animate-pop rounded-3xl bg-[#100d24]/90 p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-white">Add Seats</h2>
           <button
@@ -68,7 +68,7 @@ export function AddSeatsModal({ event, onClose, onConfirm }: AddSeatsModalProps)
               required
               value={seatsInput}
               onChange={(e) => setSeatsInput(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm text-white focus:border-fuchsia-400 focus:outline-none"
             />
           </div>
 

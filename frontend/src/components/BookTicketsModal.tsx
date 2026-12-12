@@ -37,15 +37,15 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-700/80 bg-slate-900 p-6 shadow-2xl">
+      <div className="w-full max-w-md glass animate-pop rounded-3xl bg-[#100d24]/90 p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="font-mono text-xs font-medium text-indigo-400">
+            <span className="font-mono text-xs font-medium text-fuchsia-400">
               {event.eventCode}
             </span>
             <h2 id="book-modal-title" className="mt-0.5 text-xl font-bold text-white">
@@ -64,7 +64,7 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-sm">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
             <div className="flex justify-between text-slate-300">
               <span>Venue</span>
               <span className="font-medium text-white">{event.venue}</span>
@@ -91,13 +91,13 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
               step={1}
               value={ticketsInput}
               onChange={(e) => setTicketsInput(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-white focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/20"
               required
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 px-4 py-3 border border-indigo-500/20">
-            <span className="text-sm font-medium text-indigo-200">Total Amount</span>
+          <div className="flex items-center justify-between rounded-xl bg-fuchsia-500/10 px-4 py-3 border border-fuchsia-500/20">
+            <span className="text-sm font-medium text-fuchsia-200">Total Amount</span>
             <span className="text-xl font-bold text-white">${totalPrice}</span>
           </div>
 
@@ -118,7 +118,7 @@ export function BookTicketsModal({ event, onClose, onConfirm }: BookTicketsModal
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 hover:bg-indigo-500 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl btn-glow px-5 py-2.5 text-sm font-semibold"
             >
               <Ticket className="h-4 w-4" />
               {submitting ? 'Booking...' : 'Confirm Booking'}

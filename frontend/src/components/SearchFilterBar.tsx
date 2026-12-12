@@ -21,12 +21,12 @@ export function SearchFilterBar({
   };
 
   const inputClass =
-    'w-full rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25';
+    'w-full rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25';
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 shadow-md"
+      className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-4 shadow-md"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
@@ -164,7 +164,7 @@ export function SearchFilterBar({
           </button>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500"
+            className="inline-flex items-center gap-1.5 rounded-xl btn-glow px-5 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 transition "
           >
             <Search className="h-4 w-4" />
             Search & Filter

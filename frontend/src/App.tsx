@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Aurora } from './components/Aurora';
 import { Navbar, type AppPage } from './components/Navbar';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AdminPage } from './pages/AdminPage';
@@ -11,13 +12,19 @@ function AppShell() {
   const [activePage, setActivePage] = useState<AppPage>('dashboard');
 
   if (!token || !user) {
-    return <AuthPage />;
+    return (
+      <>
+        <Aurora />
+        <AuthPage />
+      </>
+    );
   }
 
   const currentPage = activePage === 'admin' && user.role !== 'admin' ? 'dashboard' : activePage;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen text-slate-100">
+      <Aurora />
       <Navbar
         user={user}
         activePage={currentPage}

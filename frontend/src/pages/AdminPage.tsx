@@ -77,7 +77,7 @@ export function AdminPage() {
             setEditingEvent(null);
             setShowCreateModal(true);
           }}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 hover:bg-indigo-500"
+          className="inline-flex items-center gap-2 rounded-xl btn-glow px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 "
         >
           <Plus className="h-4 w-4" />
           Add New Event
@@ -96,7 +96,7 @@ export function AdminPage() {
       {loading ? (
         <div className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50" />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
               <thead className="bg-slate-950/70 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -113,7 +113,7 @@ export function AdminPage() {
               <tbody className="divide-y divide-slate-800/80">
                 {events.map((evt) => (
                   <tr key={evt.id} className="hover:bg-slate-800/40">
-                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-indigo-300">
+                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-fuchsia-300">
                       {evt.eventCode}
                     </td>
                     <td className="px-4 py-3.5">

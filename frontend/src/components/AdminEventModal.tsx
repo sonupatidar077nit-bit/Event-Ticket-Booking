@@ -54,15 +54,15 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
   };
 
   const inputClass =
-    'w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25';
+    'w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm text-white focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-slate-700/80 bg-slate-900 p-6 shadow-2xl">
+      <div className="w-full max-w-lg glass animate-pop rounded-3xl bg-[#100d24]/90 p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-white">
             {initialEvent ? 'Edit Event' : 'Create New Event'}
@@ -188,7 +188,7 @@ export function AdminEventModal({ initialEvent, onClose, onSave }: AdminEventMod
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+              className="rounded-xl btn-glow px-5 py-2 text-sm font-semibold text-white  disabled:opacity-50"
             >
               {saving ? 'Saving...' : initialEvent ? 'Save Changes' : 'Create Event'}
             </button>
